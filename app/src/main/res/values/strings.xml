@@ -1,9 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Video Player</string>
-    <string name="select_video">Select a video</string>
-    <string name="playlist_title">Playlist</string>
+    <string name="add_video">Add video</string>
+    <string name="remove_video">Remove %1$s</string>
     <string name="playlist_empty_title">No videos yet</string>
-    <string name="playlist_empty_subtitle">Tap the library button to add a video from your device.</string>
+    <string name="playlist_empty_subtitle">Add a video from this device. The app asks for no permission and sees only the files you pick.</string>
     <string name="now_playing">Now playing</string>
-    <string name="tap_to_play">Tap to play</string>
+    <string name="paused">Paused</string>
+    <string name="failed">This video can\'t be played</string>
 </resources>
