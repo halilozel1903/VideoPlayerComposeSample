@@ -88,7 +88,8 @@ private fun Playlist(
         floatingActionButton = {
             ExtendedFloatingActionButton(
                 text = { Text(stringResource(R.string.add_video)) },
-                icon = { Icon(painterResource(R.drawable.ic_add), contentDescription = null) },
+                // The button hides its text from screen readers and leaves the name to the icon.
+                icon = { Icon(painterResource(R.drawable.ic_add), stringResource(R.string.add_video)) },
                 onClick = onPick,
             )
         },
