@@ -30,4 +30,5 @@ shot playing "Now playing"
 # The playlist is still there after a restart.
 adb shell am force-stop "$PKG"
 launch
-shot restored "Big Buck Bunny"
+adb logcat -d | grep -E "ExoPlayer|MediaCodec" | grep " [EW] " | tail -40 || true
+shot restored "Paused"

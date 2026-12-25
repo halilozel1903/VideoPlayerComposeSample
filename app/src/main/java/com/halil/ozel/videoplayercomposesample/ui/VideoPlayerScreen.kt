@@ -48,7 +48,6 @@ import androidx.media3.common.util.UnstableApi
 import androidx.media3.ui.compose.material3.Player
 import com.halil.ozel.videoplayercomposesample.R
 import com.halil.ozel.videoplayercomposesample.data.VideoItem
-import kotlinx.coroutines.launch
 
 @Composable
 fun VideoPlayerScreen(viewModel: VideoPlayerViewModel = hiltViewModel()) {
@@ -131,24 +130,33 @@ private fun VideoRow(
     modifier: Modifier = Modifier,
 ) {
     val colors = MaterialTheme.colorScheme
+    val (container, content) = when (playback) {
+        null -> colors.surface to colors.onSurface
+        Playback.FAILED -> colors.errorContainer to colors.onErrorContainer
+        else -> colors.secondaryContainer to colors.onSecondaryContainer
+    }
     ListItem(
         supportingContent = playback?.let {
             {
                 when (it) {
                     Playback.PLAYING -> Text(stringResource(R.string.now_playing))
                     Playback.PAUSED -> Text(stringResource(R.string.paused))
-                    Playback.FAILED -> Text(stringResource(R.string.failed), color = colors.error)
+                    Playback.FAILED -> Text(stringResource(R.string.failed))
                 }
             }
         },
         leadingContent = { Icon(painterResource(R.drawable.ic_movie), contentDescription = null) },
         trailingContent = {
             IconButton(onClick = onRemove) {
-                Icon(painterResource(R.drawable.ic_close), stringResource(R.string.remove_video, video.name))
+                Icon(painterResource(R.drawable.ic_close), stringResource(R.string.remove_video, video.name), tint = content)
             }
         },
         colors = ListItemDefaults.colors(
-            containerColor = if (playback != null) colors.secondaryContainer else colors.surface,
+            containerColor = container,
+            contentColor = content,
+            leadingContentColor = content,
+            supportingContentColor = content,
+            trailingContentColor = content,
         ),
         modifier = modifier
             .padding(horizontal = 8.dp)
