@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
 source "$(dirname "$0")/lib.sh"
 
-# Two open movie trailers by the Blender Foundation, put on the device like downloads.
+# Parts of two open movies by the Blender Foundation, put on the device like downloads.
+# The decoder of the emulator refuses videos with an odd width, such as 853 x 480.
 video() {
   curl -fsSL --retry 3 -o video.mp4 "$1"
   adb push video.mp4 "/sdcard/Download/$2"
   adb shell content call --uri content://media --method scan_file --arg "/sdcard/Download/$2" > /dev/null
 }
-video https://media.w3.org/2010/05/bunny/trailer.mp4 "Big Buck Bunny.mp4"
+video https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/720/Big_Buck_Bunny_720_10s_1MB.mp4 "Big Buck Bunny.mp4"
 video https://media.w3.org/2010/05/sintel/trailer.mp4 "Sintel.mp4"
 
 launch
@@ -30,5 +31,4 @@ shot playing "Now playing"
 # The playlist is still there after a restart.
 adb shell am force-stop "$PKG"
 launch
-adb logcat -d | grep -E "ExoPlayer|MediaCodec" | grep " [EW] " | tail -40 || true
 shot restored "Paused"

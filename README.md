@@ -10,7 +10,7 @@ Plays the videos on your phone with [Jetpack Media3](https://developer.android.c
 
 <!-- shots -->
 
-The videos are the trailers of [Big Buck Bunny](https://peach.blender.org/) and [Sintel](https://durian.blender.org/), open movies by the Blender Foundation (CC BY 3.0).
+The videos are parts of [Big Buck Bunny](https://peach.blender.org/) and [Sintel](https://durian.blender.org/), open movies by the Blender Foundation (CC BY 3.0).
 
 ## Features
 
