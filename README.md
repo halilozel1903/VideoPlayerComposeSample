@@ -8,7 +8,9 @@
 
 Plays the videos on your phone with [Jetpack Media3](https://developer.android.com/media/media3) and a user interface written entirely in Jetpack Compose. There is no `PlayerView` in an `AndroidView`: the player and its controls are composables too.
 
-<!-- shots -->
+| Empty playlist | Playing | After a restart |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/empty.png" width="220" alt="Empty playlist"> | <img src="docs/screenshots/playing.png" width="220" alt="Playing"> | <img src="docs/screenshots/restored.png" width="220" alt="After a restart"> |
 
 The videos are parts of [Big Buck Bunny](https://peach.blender.org/) and [Sintel](https://durian.blender.org/), open movies by the Blender Foundation (CC BY 3.0).
 
